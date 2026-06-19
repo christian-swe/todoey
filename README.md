@@ -98,19 +98,41 @@ Screenshots
 
 
 
-Login Page
+\## Screenshots
 
 
 
-Dashboard
+\### Login Page
 
 
 
-Create Task
+!\[Login Page](screenshots/login.PNG)
 
 
 
-Report Page
+\### Dashboard
+
+
+
+!\[Dashboard](screenshots/dashboard.PNG)
+
+
+
+\### Create Task
+
+
+
+!\[Create Task](screenshots/create-task.PNG)
+
+
+
+\### Report Page
+
+
+
+!\[Report Page](screenshots/report.PNG)
+
+
 
 
 
