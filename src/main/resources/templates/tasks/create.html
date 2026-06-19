@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>New Task — ToDoey</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <a class="navbar-brand" th:href="@{/tasks}">
+        <span class="app-name">To<span>Doey</span></span>
+    </a>
+    <ul class="navbar-nav">
+        <li><a th:href="@{/tasks}">Dashboard</a></li>
+        <li><a th:href="@{/report}">Report</a></li>
+        <li>
+            <form th:action="@{/logout}" method="post" style="margin:0;">
+                <button type="submit" class="btn-logout">Logout</button>
+            </form>
+        </li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1>New Task</h1>
+        <a th:href="@{/tasks}" class="btn btn-outline">← Back to Dashboard</a>
+    </div>
+
+    <div class="card">
+        <form th:action="@{/tasks/new}" th:object="${taskForm}" method="post">
+
+            <!-- Task Type (determines subclass) -->
+            <div class="form-group">
+                <label for="taskType">Task Type *</label>
+                <select id="taskType" name="taskType" class="form-control"
+                        onchange="toggleSubclassField(this.value)" required>
+                    <option value="">-- Select Type --</option>
+                    <option value="PERSONAL">Personal</option>
+                    <option value="WORK">Work</option>
+                </select>
+                <span class="error-text" th:if="${#fields.hasErrors('taskType')}"
+                      th:errors="*{taskType}"></span>
+            </div>
+
+            <!-- Title -->
+            <div class="form-group">
+                <label for="title">Title *</label>
+                <input type="text" id="title" th:field="*{title}" class="form-control"
+                       placeholder="Task title" maxlength="100" required/>
+                <span class="error-text" th:if="${#fields.hasErrors('title')}"
+                      th:errors="*{title}"></span>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" th:field="*{description}" class="form-control"
+                          rows="3" placeholder="Optional description" maxlength="500"></textarea>
+                <span class="error-text" th:if="${#fields.hasErrors('description')}"
+                      th:errors="*{description}"></span>
+            </div>
+
+            <!-- Due Date / Priority / Status -->
+            <div class="form-row-3">
+                <div class="form-group">
+                    <label for="dueDate">Due Date *</label>
+                    <input type="date" id="dueDate" th:field="*{dueDate}" class="form-control" required/>
+                    <span class="error-text" th:if="${#fields.hasErrors('dueDate')}"
+                          th:errors="*{dueDate}"></span>
+                </div>
+                <div class="form-group">
+                    <label for="priority">Priority *</label>
+                    <select id="priority" th:field="*{priority}" class="form-control" required>
+                        <option value="">-- Select --</option>
+                        <option th:each="p : ${priorities}" th:value="${p}" th:text="${p.name()}"></option>
+                    </select>
+                    <span class="error-text" th:if="${#fields.hasErrors('priority')}"
+                          th:errors="*{priority}"></span>
+                </div>
+                <div class="form-group">
+                    <label for="status">Status *</label>
+                    <select id="status" th:field="*{status}" class="form-control" required>
+                        <option value="">-- Select --</option>
+                        <option th:each="s : ${statuses}" th:value="${s}"
+                                th:text="${s.name().replace('_',' ')}"></option>
+                    </select>
+                    <span class="error-text" th:if="${#fields.hasErrors('status')}"
+                          th:errors="*{status}"></span>
+                </div>
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+                <label for="category">Category</label>
+                <input type="text" id="category" th:field="*{category}" class="form-control"
+                       placeholder="e.g. Personal, Work, Health"/>
+            </div>
+
+            <!-- PersonalTask-specific field (hidden until PERSONAL selected) -->
+            <div class="form-group task-type-field" id="field-personal">
+                <label for="reminderNote">Reminder Note <span class="text-muted">(Personal tasks)</span></label>
+                <input type="text" id="reminderNote" th:field="*{reminderNote}" class="form-control"
+                       placeholder="Optional reminder" maxlength="255"/>
+                <span class="error-text" th:if="${#fields.hasErrors('reminderNote')}"
+                      th:errors="*{reminderNote}"></span>
+            </div>
+
+            <!-- WorkTask-specific field (hidden until WORK selected) -->
+            <div class="form-group task-type-field" id="field-work">
+                <label for="projectName">Project Name <span class="text-muted">(Work tasks)</span></label>
+                <input type="text" id="projectName" th:field="*{projectName}" class="form-control"
+                       placeholder="Associated project" maxlength="100"/>
+                <span class="error-text" th:if="${#fields.hasErrors('projectName')}"
+                      th:errors="*{projectName}"></span>
+            </div>
+
+            <!-- Actions -->
+            <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+                <button type="submit" class="btn btn-primary">Create Task</button>
+                <a th:href="@{/tasks}" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function toggleSubclassField(taskType) {
+        document.getElementById('field-personal').style.display =
+            taskType === 'PERSONAL' ? 'block' : 'none';
+        document.getElementById('field-work').style.display =
+            taskType === 'WORK' ? 'block' : 'none';
+    }
+</script>
+</body>
+</html>

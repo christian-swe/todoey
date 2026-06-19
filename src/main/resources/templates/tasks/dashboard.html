@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Dashboard — ToDoey</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <a class="navbar-brand" th:href="@{/tasks}">
+        <span class="app-name">To<span>Doey</span></span>
+    </a>
+    <ul class="navbar-nav">
+        <li><a th:href="@{/tasks}">Dashboard</a></li>
+        <li><a th:href="@{/report}">Report</a></li>
+        <li>
+            <form th:action="@{/logout}" method="post" style="margin:0;">
+                <button type="submit" class="btn-logout">Logout</button>
+            </form>
+        </li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <!-- Page header -->
+    <div class="page-header">
+        <h1>My Tasks</h1>
+        <a th:href="@{/tasks/new}" class="btn btn-primary">+ New Task</a>
+    </div>
+
+    <!-- Flash messages -->
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+    <!-- Search / Filter -->
+    <div class="search-section">
+        <h2>Search &amp; Filter</h2>
+        <form th:action="@{/tasks}" method="get" class="search-form">
+
+            <div class="form-group" style="margin:0;">
+                <label>Title</label>
+                <input type="text" name="title" class="form-control"
+                       placeholder="Search by title..."
+                       th:value="${searchTitle}"/>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+                <label>Status</label>
+                <select name="status" class="form-control">
+                    <option value="">All</option>
+                    <option th:each="s : ${statuses}"
+                            th:value="${s.name()}"
+                            th:text="${s.name().replace('_',' ')}"
+                            th:selected="${s.name() == searchStatus}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+                <label>Priority</label>
+                <select name="priority" class="form-control">
+                    <option value="">All</option>
+                    <option th:each="p : ${priorities}"
+                            th:value="${p.name()}"
+                            th:text="${p.name()}"
+                            th:selected="${p.name() == searchPriority}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+                <label>Category</label>
+                <input type="text" name="category" class="form-control"
+                       placeholder="Category..."
+                       th:value="${searchCategory}"/>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+                <label>Task Type</label>
+                <select name="taskType" class="form-control">
+                    <option value="">All</option>
+                    <option value="Personal" th:selected="${'Personal' == searchTaskType}">Personal</option>
+                    <option value="Work"     th:selected="${'Work'     == searchTaskType}">Work</option>
+                </select>
+            </div>
+
+            <div style="display:flex; gap:0.5rem; align-items:flex-end;">
+                <button type="submit" class="btn btn-secondary">Search</button>
+                <a th:href="@{/tasks}" class="btn btn-outline">Clear</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Task Table -->
+    <div class="card" style="padding:0; overflow:hidden;">
+        <table class="task-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Due Date</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Empty state -->
+                <tr th:if="${#lists.isEmpty(tasks)}">
+                    <td colspan="7" style="text-align:center; padding:2rem; color:#888;">
+                        No tasks found. <a th:href="@{/tasks/new}">Create your first task.</a>
+                    </td>
+                </tr>
+                <!-- Task rows — polymorphic getTaskType() called per row -->
+                <tr th:each="task : ${tasks}">
+                    <td th:text="${task.title}"></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${task.taskType == 'Personal'} ? 'badge-personal' : 'badge-work'"
+                              th:text="${task.taskType}">
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${task.status.name() == 'TO_DO'} ? 'badge-todo' :
+                                             (${task.status.name() == 'IN_PROGRESS'} ? 'badge-progress' : 'badge-completed')"
+                              th:text="${task.status.name().replace('_',' ')}">
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${task.priority.name() == 'HIGH'} ? 'badge-high' :
+                                             (${task.priority.name() == 'MEDIUM'} ? 'badge-medium' : 'badge-low')"
+                              th:text="${task.priority.name()}">
+                        </span>
+                    </td>
+                    <td th:text="${#temporals.format(task.dueDate, 'MM/dd/yyyy')}"></td>
+                    <td th:text="${task.category != null ? task.category : '—'}"></td>
+                    <td>
+                        <a th:href="@{/tasks/{id}/edit(id=${task.id})}"
+                           class="btn btn-outline btn-sm">Edit</a>
+                        <form th:action="@{/tasks/{id}/delete(id=${task.id})}"
+                              method="post" style="display:inline;"
+                              onsubmit="return confirm('Delete this task?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Task count -->
+    <p class="text-muted" th:text="'Showing ' + ${#lists.size(tasks)} + ' task(s)'"></p>
+
+</div>
+</body>
+</html>

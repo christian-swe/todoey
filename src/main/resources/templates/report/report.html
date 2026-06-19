@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Task Status Report — ToDoey</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <a class="navbar-brand" th:href="@{/tasks}">
+        <span class="app-name">To<span>Doey</span></span>
+    </a>
+    <ul class="navbar-nav">
+        <li><a th:href="@{/tasks}">Dashboard</a></li>
+        <li><a th:href="@{/report}">Report</a></li>
+        <li>
+            <form th:action="@{/logout}" method="post" style="margin:0;">
+                <button type="submit" class="btn-logout">Logout</button>
+            </form>
+        </li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <!-- Report header — satisfies: report title + date/time stamp -->
+    <div class="report-header">
+        <h1 th:text="${reportTitle}">Task Status Report</h1>
+        <!-- Server-generated timestamp — not hardcoded -->
+        <p class="timestamp"
+           th:text="'Generated: ' + ${#temporals.format(generatedAt, 'MM/dd/yyyy HH:mm')}">
+        </p>
+        <p class="text-muted" th:text="'User: ' + ${username}"></p>
+    </div>
+
+    <!-- Empty state -->
+    <div class="alert alert-info" th:if="${#lists.isEmpty(tasks)}">
+        No tasks found. <a th:href="@{/tasks/new}">Create a task</a> to see it in this report.
+    </div>
+
+    <!--
+        Report table — satisfies: multiple columns + multiple rows.
+        Polymorphism: task.getTaskType() and task.getReportCategory() are called
+        through BaseTask references. The JVM resolves to PersonalTask or WorkTask
+        at runtime — this is runtime polymorphism demonstrated in the report.
+    -->
+    <div class="card" style="padding:0; overflow:hidden;" th:if="${!#lists.isEmpty(tasks)}">
+        <table class="report-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Task Type</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Due Date</th>
+                    <th>Category</th>
+                    <th>Report Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!--
+                    th:each iterates List<BaseTask>.
+                    task.getTaskType() → polymorphic: "Personal" or "Work"
+                    task.getReportCategory() → polymorphic: "Personal Task" or "Work Task"
+                -->
+                <tr th:each="task : ${tasks}">
+                    <td th:text="${task.title}"></td>
+
+                    <!-- Polymorphic call: getTaskType() -->
+                    <td>
+                        <span class="badge"
+                              th:classappend="${task.taskType == 'Personal'} ? 'badge-personal' : 'badge-work'"
+                              th:text="${task.taskType}">
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge"
+                              th:classappend="${task.status.name() == 'TO_DO'} ? 'badge-todo' :
+                                             (${task.status.name() == 'IN_PROGRESS'} ? 'badge-progress' : 'badge-completed')"
+                              th:text="${task.status.name().replace('_',' ')}">
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge"
+                              th:classappend="${task.priority.name() == 'HIGH'} ? 'badge-high' :
+                                             (${task.priority.name() == 'MEDIUM'} ? 'badge-medium' : 'badge-low')"
+                              th:text="${task.priority.name()}">
+                        </span>
+                    </td>
+
+                    <td th:text="${#temporals.format(task.dueDate, 'MM/dd/yyyy')}"></td>
+                    <td th:text="${task.category != null ? task.category : '—'}"></td>
+
+                    <!-- Polymorphic call: getReportCategory() -->
+                    <td th:text="${task.reportCategory}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Summary row count -->
+    <p class="text-muted mt-1"
+       th:text="'Total tasks in report: ' + ${#lists.size(tasks)}"></p>
+
+</div>
+</body>
+</html>
