@@ -1,202 +1,115 @@
-ToDoey
-
-
+# ToDoey
 
 ToDoey is a full stack task management web application built with Java, Spring Boot, PostgreSQL, Docker, and Thymeleaf. The application allows users to create, manage, search, and track personal and work tasks through a secure web interface.
 
-
-
-Live Demo
-
-
+## Live Demo
 
 https://todoeyd424.onrender.com/login
 
+**Note:** The application is hosted on Render. The first request may take a few moments if the service has been idle.
 
+## Features
 
-Note: The application is hosted on Render. The first request may take a few moments if the service has been idle.
+- User registration and authentication
+- Create, edit, and delete personal and work tasks
+- Search and filter tasks by title, status, priority, category, and task type
+- Track task status and priority levels
+- Generate task status reports
+- PostgreSQL database integration
+- Docker containerization
+- Responsive web interface
 
+## Technologies Used
 
+### Backend
 
-Features
+- Java
+- Spring Boot
+- Spring Data JPA
+- Hibernate
+- Maven
 
+### Frontend
 
+- HTML
+- CSS
+- Thymeleaf
 
-\* User registration and authentication
+### Database
 
-\* Create, edit, and delete personal and work tasks
+- PostgreSQL
 
-\* Search and filter tasks by title, status, priority, category, and task type
+### Tools
 
-\* Track task status and priority levels
+- Git
+- Docker
+- Render
 
-\* Generate task status reports
+## Screenshots
 
-\* PostgreSQL database integration
+### Login Page
 
-\* Docker containerization
+![Login Page](screenshots/login.PNG)
 
-\* Responsive web interface
+### Dashboard
 
+![Dashboard](screenshots/dashboard.PNG)
 
+### Create Task
 
-Technologies Used
+![Create Task](screenshots/create-task.PNG)
 
+### Report Page
 
+![Report Page](screenshots/report.PNG)
 
-Backend
-
-
-
-\* Java
-
-\* Spring Boot
-
-\* Spring Data JPA
-
-\* Hibernate
-
-\* Maven
-
-
-
-Frontend
-
-
-
-\* HTML
-
-\* CSS
-
-\* Thymeleaf
-
-
-
-Database
-
-
-
-\* PostgreSQL
-
-
-
-Tools
-
-
-
-\* Git
-
-\* Docker
-
-\* Render
-
-
-
-Screenshots
-
-
-
-Login Page
-
-
-
-Dashboard
-
-
-
-Create Task
-
-
-
-Report Page
-
-
-
-Application Architecture
-
-
+## Application Architecture
 
 The application follows a layered architecture consisting of:
 
+- Presentation Layer (HTML, CSS, Thymeleaf)
+- Controller Layer (Spring MVC Controllers)
+- Service Layer (Business Logic)
+- Repository Layer (Spring Data JPA)
+- PostgreSQL Database
 
+## Local Setup
 
-\* Presentation Layer (HTML, CSS, Thymeleaf)
+### Prerequisites
 
-\* Controller Layer (Spring MVC Controllers)
+- Java 17
+- Maven
+- PostgreSQL
 
-\* Service Layer (Business Logic)
+### Clone Repository
 
-\* Repository Layer (Spring Data JPA)
-
-\* PostgreSQL Database
-
-
-
-Local Setup
-
-
-
-Prerequisites
-
-
-
-\* Java 17
-
-\* Maven
-
-\* PostgreSQL
-
-
-
-Clone Repository
-
-
-
+```bash
 git clone https://github.com/christian-swe/todoey.git
-
 cd todoey
+```
 
-
-
-Configure Database
-
-
+### Configure Database
 
 Create a PostgreSQL database and update the database configuration values in the application properties file.
 
+### Run Application
 
-
-Run Application
-
-
-
+```bash
 mvn spring-boot:run
-
-
+```
 
 The application will be available at:
 
-
-
+```text
 http://localhost:8080
+```
 
-
-
-Project Purpose
-
-
+## Project Purpose
 
 This project was originally developed as a Software Engineering capstone project and is maintained as part of my personal software development portfolio.
 
-
-
-Author
-
-
+## Author
 
 Christian Hyde
 
-
-
 GitHub: https://github.com/christian-swe
-
