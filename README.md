@@ -2,11 +2,11 @@ ToDoey
 
 
 
-ToDoey is a full stack task management web application built with Java, Spring Boot, PostgreSQL, Docker, and Thymeleaf. The application allows users to create, manage, search, and track tasks through a secure web interface.
+ToDoey is a full stack task management web application built with Java, Spring Boot, PostgreSQL, Docker, and Thymeleaf. The application allows users to create, manage, search, and track personal and work tasks through a secure web interface.
 
 
 
-\## Live Demo
+Live Demo
 
 
 
@@ -15,8 +15,6 @@ https://todoeyd424.onrender.com/login
 
 
 Note: The application is hosted on Render. The first request may take a few moments if the service has been idle.
-
-
 
 
 
@@ -98,41 +96,19 @@ Screenshots
 
 
 
-\## Screenshots
+Login Page
 
 
 
-\### Login Page
+Dashboard
 
 
 
-!\[Login Page](screenshots/login.PNG)
+Create Task
 
 
 
-\### Dashboard
-
-
-
-!\[Dashboard](screenshots/dashboard.PNG)
-
-
-
-\### Create Task
-
-
-
-!\[Create Task](screenshots/create-task.PNG)
-
-
-
-\### Report Page
-
-
-
-!\[Report Page](screenshots/report.PNG)
-
-
+Report Page
 
 
 
@@ -210,7 +186,7 @@ Project Purpose
 
 
 
-This project was originally developed as a Software Engineering capstone project and is maintained as part of a personal software development portfolio.
+This project was originally developed as a Software Engineering capstone project and is maintained as part of my personal software development portfolio.
 
 
 
